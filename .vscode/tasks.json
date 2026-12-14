@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Reconstruir almacén",
+      "type": "shell",
+      "command": "uv run --locked python -m pipelines",
+      "problemMatcher": [],
+      "windows": {
+        "command": ".\\.venv\\Scripts\\python.exe -m pipelines"
+      }
+    },
+    {
+      "label": "Pruebas de datos",
+      "type": "shell",
+      "command": "uv run --locked pytest",
+      "problemMatcher": [],
+      "windows": {
+        "command": ".\\.venv\\Scripts\\pytest.exe"
+      }
+    },
+    {
+      "label": "Abrir Astro",
+      "type": "shell",
+      "command": "npm --prefix web run dev",
+      "problemMatcher": [],
+      "windows": {
+        "command": "npm.cmd --prefix web run dev"
+      }
+    },
+    {
+      "label": "Construir sitio",
+      "type": "shell",
+      "command": "npm --prefix web run build",
+      "problemMatcher": [],
+      "windows": {
+        "command": "npm.cmd --prefix web run build"
+      }
+    },
+    {
+      "label": "Previsualizar Pages",
+      "type": "shell",
+      "command": "python scripts/serve.py",
+      "options": {
+        "env": {
+          "BASE_PATH": "/data-warehouse/"
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

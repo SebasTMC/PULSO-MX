@@ -1,0 +1,116 @@
+---
+import { Download, Undo2 } from 'lucide'
+import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+import { catalog } from '../services/server'
+import { base } from '../services/data'
+const { series, source } = catalog
+const years = Array.from({ length: source.end - source.start + 1 }, (_, i) => source.start + i)
+---
+
+<Layout path="explorador">
+  <div class="between title">
+    <div>
+      <h1>Explorador de datos</h1><p>
+        Filtra observaciones, compara países o revisa la cobertura por década.
+      </p>
+    </div>
+    <div class="row">
+      <button class="btn" id="json" disabled><Icon icon={Download} size={16} />JSON</button><button
+        class="primary"
+        id="csv"
+        disabled><Icon icon={Download} size={16} />CSV</button
+      >
+    </div>
+  </div>
+  <section class="box panel">
+    <div class="filters">
+      <label
+        >Categoría<select id="domain"
+          ><option value="">Todas</option>{
+            [...new Set(Object.values(series).map((m) => m.domain))].map((d) => <option>{d}</option>)
+          }</select
+        ></label
+      >
+      <label
+        >Unidad<select id="unit"
+          ><option value="">Todas</option>{
+            [...new Set(Object.values(series).map((m) => m.unit))].map((u) => <option>{u}</option>)
+          }</select
+        ></label
+      >
+      <label>Indicador<select id="indicator"></select></label>
+      <label>Desde<select id="start">{years.map((y) => <option>{y}</option>)}</select></label>
+      <label
+        >Hasta<select id="end"
+          >{years.map((y) => <option selected={y === source.end}>{y}</option>)}</select
+        ></label
+      >
+    </div>
+    <fieldset class="checks">
+      <legend>Países</legend>
+      {
+        Object.entries(source.countries).map(([iso, name]) => (
+          <label>
+            <input type="checkbox" name="country" value={iso} checked />
+            {name}
+          </label>
+        ))
+      }
+      <button id="toggleCountries">Todos / ninguno</button>
+    </fieldset>
+    <div class="between">
+      <div class="row tools">
+        <input
+          type="search"
+          id="term"
+          placeholder="País, código, año o indicador"
+          aria-label="Buscar registros"
+        />
+        <label
+          >Fuente<select id="provider"
+            ><option value="">Todas</option><option>Banco Mundial</option></select
+          ></label
+        >
+        <label
+          >Disponibilidad<select id="state"
+            ><option value="">Todas</option><option>Con valor</option><option>Sin dato</option></select
+          ></label
+        >
+      </div><button id="reset" class="btn"><Icon icon={Undo2} size={15} />Restablecer</button>
+    </div>
+  </section>
+  <section class="box panel">
+    <div class="between">
+      <h2 id="count" aria-live="polite">Cargando…</h2><div class="row tools">
+        <a id="metadata" href={base + 'catalogo/'}>Metadatos</a><select
+          aria-label="Vista de análisis"
+          id="view"
+          ><option value="rows">Registros</option><option value="pivot">Matriz por país</option><option
+            value="rollup">Cobertura por década</option
+          ></select
+        >
+      </div>
+    </div>
+    <p class="note" id="instruction"></p>
+    <div class="scroll">
+      <table aria-label="Resultados"><thead id="head"></thead><tbody id="body"></tbody></table>
+    </div>
+    <div class="between">
+      <a href={base + 'fuentes/'}>Banco Mundial · WDI</a><div class="row">
+        <button class="btn" id="previous">Anterior</button><span id="page"></span><button
+          class="btn"
+          id="next">Siguiente</button
+        >
+      </div>
+    </div>
+  </section>
+  <dialog id="record">
+    <form method="dialog" class="between">
+      <h2>Detalle de observación</h2><button class="btn">Cerrar</button>
+    </form><div id="fields"></div>
+  </dialog>
+  <script>
+    import '../services/explorer'
+  </script>
+</Layout>

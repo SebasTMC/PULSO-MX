@@ -1,0 +1,8 @@
+---
+import Dashboard from '../components/Dashboard.astro'
+export function getStaticPaths() {
+  return ['economia', 'demografia', 'educacion', 'sociedad'].map((domain) => ({ params: { domain } }))
+}
+---
+
+<Dashboard path={Astro.params.domain} />

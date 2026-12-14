@@ -1,0 +1,89 @@
+---
+import Layout from '../components/Layout.astro'
+import { catalog } from '../services/server'
+import { base, num } from '../services/data'
+const { series, tables, stats } = catalog
+---
+
+<Layout path="catalogo">
+  <div>
+    <h1>Catálogo de datos</h1><p>
+      {stats.indicators} indicadores anuales de WDI y {Object.keys(tables).length} tablas publicadas. <a
+        href={base + 'data/catalog.json'}
+        download>Descargar catálogo JSON</a
+      >
+    </p>
+  </div>
+  <div class="cards">
+    {
+      Object.entries(series).map(([key, m]) => (
+        <article class="box panel" id={key}>
+          <>
+            <div class="between">
+              <>
+                <span class="pill">{m.domain}</span>
+                <code>{key}</code>
+              </>
+            </div>
+            <h2>{m.name}</h2>
+            <p>{m.description}</p>
+          </>
+          <p>
+            {m.unit} · {m.start}–{m.end} · {num(m.count)} valores
+          </p>
+          <p class="note">{m.warning}</p>
+          <div class="row links">
+            <>
+              <a href={base + 'explorador/?id=' + key}>Explorar</a>
+              <a href={base + 'fuentes/#' + key}>Ficha de origen</a>
+            </>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <section class="box panel">
+    <h2>Diccionario de tablas</h2><p>
+      La tabla de hechos enlaza las siete dimensiones por sus claves. <a href={base + 'arquitectura/'}
+        >Ver relaciones</a
+      >
+    </p>
+    {
+      Object.entries(tables).map(([name, t]) => (
+        <details class="entry">
+          <>
+            <summary>
+              {name} · {num(t.rows)} filas
+            </summary>
+            <p>{t.grain}</p>
+          </>
+          <div class="scroll">
+            <table>
+              <>
+                <thead>
+                  <tr>
+                    <>
+                      <th>Columna</th>
+                      <th>Tipo DuckDB</th>
+                    </>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(t.columns).map(([field, type]) => (
+                    <tr>
+                      <td>{field}</td>
+                      <td>{type}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </>
+            </table>
+          </div>
+          <a href={base + 'data/' + name + '.parquet'} download>
+            Descargar Parquet
+          </a>
+        </details>
+      ))
+    }
+  </section>
+</Layout>

@@ -1,0 +1,73 @@
+---
+import Layout from '../components/Layout.astro'
+import { catalog } from '../services/server'
+import { base } from '../services/data'
+const keys = ['anio', 'iso3', 'indicador', 'fuente', 'unidad', 'metodo', 'frecuencia']
+const dims = ['tiempo', 'geografia', 'indicador', 'fuente', 'unidad', 'metodologia', 'frecuencia']
+---
+
+<Layout path="arquitectura">
+  <div>
+    <h1>Arquitectura</h1><p>
+      La extracción y la carga se ejecutan fuera de GitHub Pages. El navegador consulta una edición
+      estática.
+    </p>
+  </div>
+  <section class="box panel prose">
+    <h2>Flujo de datos</h2>
+    <div class="flow">
+      {
+        [
+          ['Bronze', 'Respuestas de WDI, URL, fecha y SHA-256.'],
+          ['Silver', 'Tipos, códigos ISO3, validación y Parquet.'],
+          ['Gold', 'Estrella y vistas analíticas en DuckDB.'],
+          ['GitHub Pages', 'Astro, JSON por indicador y Parquet.'],
+        ].map(([title, text]) => (
+          <div>
+            <>
+              <b>{title}</b>
+              <p>{text}</p>
+            </>
+          </div>
+        ))
+      }
+    </div>
+    <p>
+      Python y HTTPX descargan las respuestas. PyArrow fija los tipos. DuckDB genera los datos de
+      servicio mediante SQL. La edición se activa después de releer y conciliar los archivos. GitHub
+      Actions prepara el artefacto de publicación.
+    </p>
+  </section>
+  <section class="box panel prose">
+    <h2>Esquema estrella</h2>
+    <div class="star">
+      <b>fact_observaciones<br />{catalog.stats.records} celdas</b><div>
+        {
+          dims.map((d, i) => (
+            <div>
+              <code>{keys[i]}</code> → dim_{d}.{keys[i]}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p>
+      Una fila representa una combinación de indicador, país y año en la edición activa. Cada clave
+      apunta a una sola fila de la dimensión. Las dimensiones aportan etiquetas y criterios de
+      interpretación.
+    </p>
+  </section>
+  <section class="box panel prose">
+    <h2>Consultas y agregaciones</h2>
+    <p>
+      El explorador rota países a columnas y resume la cobertura por década. El laboratorio carga tablas
+      locales en un Worker de DuckDB-Wasm. Cada consulta se limita a un subconjunto de SQL de lectura.
+    </p>
+    <p>
+      <code>mart_series</code> conserva el valor anterior, <code>mart_ultimo</code> selecciona el último dato
+      disponible y <code>mart_cobertura</code> cuenta periodos por década. Los porcentajes y promedios se mantienen
+      separados por serie.
+    </p>
+    <a href={base + 'catalogo/'}>Consultar el diccionario</a>
+  </section>
+</Layout>

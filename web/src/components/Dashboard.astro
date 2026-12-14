@@ -1,0 +1,230 @@
+---
+import Layout from './Layout.astro'
+import Icon from './Icon.astro'
+import { base, num, flag, longDate } from '../services/data'
+import { catalog } from '../services/server'
+import {
+  CalendarDays,
+  ChevronDown,
+  Download,
+  TrendingUp,
+  Users,
+  Globe,
+  Percent,
+  ArrowUpRight,
+  ArrowRight,
+  ChartColumn,
+  ChartLine,
+  Layers,
+  GraduationCap,
+  Landmark,
+  HeartPulse,
+  Database,
+  Files,
+  CalendarRange,
+  Earth,
+  Info,
+} from 'lucide'
+interface Props {
+  path: string
+}
+const { path } = Astro.props
+const labels: Record<string, string> = {
+  economia: 'Economía',
+  demografia: 'Demografía',
+  educacion: 'Educación',
+  sociedad: 'Sociedad',
+}
+const domain = labels[path] || ''
+const { source, series, stats } = catalog
+const all = Object.keys(series).filter((id) => !domain || series[id].domain === domain)
+const kpis = domain ? all : ['NY.GDP.MKTP.CD', 'SP.POP.TOTL', 'FP.CPI.TOTL.ZG', 'IT.NET.USER.ZS']
+const icons: Record<string, typeof TrendingUp> = {
+  'NY.GDP.MKTP.CD': TrendingUp,
+  'SP.POP.TOTL': Users,
+  'FP.CPI.TOTL.ZG': Percent,
+  'IT.NET.USER.ZS': Globe,
+  'SP.DYN.LE00.IN': HeartPulse,
+  'SE.SEC.ENRR': GraduationCap,
+  'SE.TER.ENRR': GraduationCap,
+  'SI.POV.GINI': Landmark,
+}
+const years = Array.from({ length: source.end - source.start + 1 }, (_, i) => source.start + i)
+---
+
+<Layout path={path}>
+  <div class="between title">
+    <div>
+      <h1>{domain || 'Panorama general'}</h1><p>
+        {
+          domain
+            ? 'Indicadores anuales de ' + domain.toLowerCase() + ' y comparación entre países.'
+            : 'Indicadores clave de México y su contexto internacional.'
+        }
+      </p>
+    </div>
+    <div class="row tools">
+      <div class="control country">
+        <img id="flag" alt="" src={flag('MEX')} /><span id="selectedCountry">México</span><select
+          id="country"
+          aria-label="País"
+          >{
+            Object.entries(source.countries).map(([iso, name]) => <option value={iso}>{name}</option>)
+          }</select
+        ><Icon icon={ChevronDown} size={15} />
+      </div>
+      <details class="period">
+        <summary class="control"
+          ><Icon icon={CalendarDays} size={16} /><span id="period">2010 – {source.end}</span><Icon
+            icon={ChevronDown}
+            size={15}
+          /></summary
+        >
+        <div class="popup box">
+          <label
+            >Desde<select id="start"
+              >{years.map((y) => <option selected={y === 2010}>{y}</option>)}</select
+            ></label
+          ><label
+            >Hasta<select id="end"
+              >{years.map((y) => <option selected={y === source.end}>{y}</option>)}</select
+            ></label
+          ><button class="primary" id="apply">Aplicar</button>
+        </div>
+      </details>
+      <button
+        class="primary"
+        id="export"
+        disabled
+        title="Descargar la serie y los países de la comparación en CSV"
+        ><Icon icon={Download} size={17} />Exportar</button
+      >
+    </div>
+  </div>
+  <section class="kpis" style={'--count:' + kpis.length} aria-label="Indicadores destacados">
+    {
+      kpis.map((id, i) => (
+        <button
+          class={'box kpi tone' + i}
+          data-key={id}
+          title={'Ver ' + series[id].name + ' · ' + series[id].unit}
+          disabled
+        >
+          <span class="between">
+            <>
+              <span class="row">
+                <>
+                  <span class="symbol">
+                    <Icon icon={icons[id] || TrendingUp} size={19} />
+                  </span>
+                  <strong>{series[id].name}</strong>
+                </>
+              </span>
+              <span class="stamp" />
+            </>
+          </span>
+          <>
+            <span class="readout">Cargando…</span>
+            <span class="footnote" />
+            <span class="spark" aria-hidden="true" />
+          </>
+        </button>
+      ))
+    }
+  </section>
+  <div class="charts">
+    <section class="box panel trend">
+      <div class="between">
+        <h2>Evolución histórica</h2>
+        <div class="row">
+          <select id="indicator" aria-label="Indicador"
+            >{all.map((id) => <option value={id}>{series[id].name}</option>)}</select
+          >
+          <div class="switch row">
+            <button title="Línea" aria-label="Línea" id="line" aria-pressed="true"
+              ><Icon icon={ChartLine} size={17} /></button
+            ><button title="Barras" aria-label="Barras" id="bars" aria-pressed="false"
+              ><Icon icon={ChartColumn} size={17} /></button
+            >
+          </div>
+        </div>
+      </div>
+      <div class="desc row">
+        <i></i><span id="legend"></span><a
+          id="meta"
+          title="Ficha del indicador"
+          aria-label="Ficha del indicador"><Icon icon={Info} size={15} /></a
+        >
+      </div>
+      <div id="chart" role="img"></div>
+      <div class="between caption">
+        <a id="source" href={base + 'fuentes/'}>Banco Mundial · WDI</a><a id="detail" class="row"
+          >Ver datos <Icon icon={ArrowUpRight} size={15} /></a
+        >
+      </div>
+    </section>
+    <section class="box panel compare">
+      <div class="between">
+        <h2>Comparación internacional</h2><select id="scope" aria-label="Grupo de países"
+          ><option value="latam">Latinoamérica</option><option value="all">Todos</option></select
+        >
+      </div>
+      <div class="desc" id="comparison"></div>
+      <div class="ranking" id="ranking"></div>
+      <div class="between caption">
+        <a href={base + 'fuentes/'}>Banco Mundial · WDI</a><a id="compareLink" class="row"
+          >Comparar <Icon icon={ArrowRight} size={15} /></a
+        >
+      </div>
+    </section>
+  </div>
+  {
+    !domain && (
+      <section class="box stats">
+        <div class="between">
+          <>
+            <h2>Resumen del almacén</h2>
+            <a class="row" href={base + 'calidad/'}>
+              Ver calidad <Icon icon={ArrowRight} size={16} />
+            </a>
+          </>
+        </div>
+        <div class="statgrid">
+          {[
+            [Database, num(stats.records), 'Registros'],
+            [Layers, stats.indicators, 'Indicadores'],
+            [Earth, stats.countries, 'Países'],
+            [Files, stats.sources, 'Fuente de datos'],
+            [CalendarRange, stats.first_year + ' – ' + stats.last_year, 'Cobertura'],
+          ].map(([icon, value, label]) => (
+            <div class="row">
+              <Icon icon={icon as typeof Layers} size={22} />
+              <div>
+                <small>{label as string}</small>
+                <b>{value as string}</b>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <section class="box panel">
+    <div class="between">
+      <h2>Distribución de la serie</h2><a class="row" href={base + 'explorador/'}
+        >Abrir explorador <Icon icon={ArrowRight} size={16} /></a
+      >
+    </div>
+    <p id="scopeLabel"></p><div id="distribution" class="statgrid"></div><p class="note" id="warning">
+    </p>
+  </section>
+  <p class="note">
+    La tarjeta muestra el último dato disponible del intervalo y su cambio frente al año anterior. Los
+    cambios en tasas se expresan en puntos porcentuales (pp). Datos extraídos el {
+      longDate(catalog.extracted)
+    }.
+  </p>
+  <script>
+    import '../services/dashboard'
+  </script>
+</Layout>

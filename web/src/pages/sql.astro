@@ -1,0 +1,80 @@
+---
+import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+import { Play, Square, Download } from 'lucide'
+import { catalog } from '../services/server'
+import { base, num } from '../services/data'
+---
+
+<Layout path="sql">
+  <div class="title">
+    <h1>Laboratorio SQL</h1><p>Consulta los Parquet de WDI con DuckDB-Wasm en tu navegador.</p>
+  </div>
+  <div class="workspace">
+    <section class="box panel">
+      <div class="between">
+        <h2>Consulta</h2><select id="examples" aria-label="Ejemplos SQL"></select>
+      </div>
+      <textarea
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        id="editor"
+        maxlength="4000"
+        aria-label="Editor SQL"></textarea>
+      <div class="row tools">
+        <button class="primary" id="run"><Icon icon={Play} size={16} />Ejecutar</button><button
+          class="btn"
+          id="stop"
+          disabled><Icon icon={Square} size={15} />Cancelar</button
+        ><small>Ctrl + Enter</small>
+      </div>
+      <p class="note">
+        Un SELECT por ejecución. Máximo 500 filas, 10 segundos de cálculo y 128 MB configurados para
+        DuckDB. Primera carga del motor de unos 43 MB sin comprimir. <a href={base + 'docs/#sql'}
+          >Guía SQL</a
+        >
+      </p>
+    </section>
+    <section class="box panel schema">
+      <div class="between"><h2>Tablas</h2><a href={base + 'catalogo/'}>Catálogo</a></div>
+      {
+        Object.entries(catalog.tables).map(([name, t]) => (
+          <details>
+            <summary>
+              {name} <small>{num(t.rows)}</small>
+            </summary>
+            {Object.entries(t.columns).map(([c, type]) => (
+              <div class="between">
+                <code>{c}</code>
+                <small>{type}</small>
+              </div>
+            ))}
+          </details>
+        ))
+      }
+    </section>
+  </div>
+  <section class="box panel">
+    <div class="between">
+      <h2>Resultados</h2><div class="row">
+        <button class="btn" disabled id="csv"><Icon icon={Download} size={16} />CSV</button><button
+          class="btn"
+          disabled
+          id="json"><Icon icon={Download} size={16} />JSON</button
+        >
+      </div>
+    </div>
+    <p id="status" role="status">Elige un ejemplo o escribe una consulta.</p>
+    <div class="scroll">
+      <table aria-label="Resultado SQL"><thead id="head"></thead><tbody id="body"></tbody></table>
+    </div>
+    <p class="note">
+      <a href={base + 'fuentes/'}>Banco Mundial · WDI</a>. Las consultas son de autoría del usuario.
+      Verifica unidades, periodos y métodos antes de agregar valores.
+    </p>
+  </section>
+  <script>
+    import '../services/lab'
+  </script>
+</Layout>

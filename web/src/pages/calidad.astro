@@ -1,0 +1,113 @@
+---
+import Layout from '../components/Layout.astro'
+import { catalog, build } from '../services/server'
+import { base, num, longDate } from '../services/data'
+const { stats, checks, samples, series } = catalog
+---
+
+<Layout path="calidad">
+  <div class="between">
+    <div>
+      <h1>Calidad de datos</h1><p>
+        Última carga validada el {longDate(build.completed)}. Extracción del {
+          longDate(catalog.extracted)
+        }.
+      </p>
+    </div><span class="pill">Edición validada</span>
+  </div>
+  <section class="box stats">
+    <h2>Integridad de la carga</h2>
+    <div class="statgrid">
+      {
+        [
+          [stats.received, 'Procesados'],
+          [stats.rejected, 'Rechazados'],
+          [stats.duplicates, 'Duplicados retirados'],
+          [stats.missing, 'Nulos'],
+          [stats.orphans, 'Sin dimensión'],
+        ].map(([v, l]) => (
+          <div>
+            <>
+              <small>{l}</small>
+              <b>{num(Number(v))}</b>
+            </>
+          </div>
+        ))
+      }
+    </div>
+    <p class="note">
+      Los conteos corresponden al lote aceptado. Una inconsistencia grave detiene el lote completo y
+      queda registrada fuera del sitio.
+    </p>
+  </section>
+  <div class="cards">
+    <section class="box panel">
+      <h2>Cobertura de {stats.first_year} a {stats.last_year}</h2>
+      <p>
+        {num(stats.present)} valores en {num(stats.records)} celdas · {
+          num((100 * stats.present) / stats.records)
+        } %
+      </p>
+      {
+        Object.values(series).map((m) => (
+          <div class="between coverage">
+            <>
+              <span>{m.name}</span>
+              <meter
+                min="0"
+                max={stats.records / stats.indicators}
+                value={m.count}
+                aria-label={m.name}
+              />
+              <b>{m.count}</b>
+            </>
+          </div>
+        ))
+      }
+    </section>
+    <section class="box panel">
+      <h2>Controles de la edición</h2>
+      {
+        checks.map((c) => (
+          <div class="between coverage">
+            <>
+              <span>{c}</span>
+              <span class="pill">Aprobado</span>
+            </>
+          </div>
+        ))
+      }<p>Identificador del conjunto de archivos</p><code>{build.signature}</code>
+    </section>
+  </div>
+  <section class="box panel">
+    <h2>Conciliación con WDI</h2><p>
+      La validación recorre todas las celdas. Esta muestra presenta el último valor disponible de cada
+      serie para México, sin redondeo de presentación.
+    </p>
+    <div class="scroll">
+      <table>
+        <thead
+          ><tr><th>Indicador</th><th>Año</th><th>Origen</th><th>Parquet</th><th>Diferencia</th></tr
+          ></thead
+        >
+        <tbody
+          >{
+            samples.map((r) => (
+              <tr>
+                <>
+                  <td>
+                    <a href={base + 'fuentes/#' + r.key}>{series[r.key].name}</a>
+                  </td>
+                  <td>{r.year}</td>
+                  <td>{r.original}</td>
+                  <td>{r.parquet}</td>
+                  <td>{r.parquet - r.original}</td>
+                </>
+              </tr>
+            ))
+          }</tbody
+        >
+      </table>
+    </div>
+  </section>
+</Layout>

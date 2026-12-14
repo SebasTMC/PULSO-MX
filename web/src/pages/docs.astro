@@ -1,0 +1,77 @@
+---
+import Layout from '../components/Layout.astro'
+import { base } from '../services/data'
+---
+
+<Layout path="docs">
+  <div><h1>Documentación</h1><p>Guía de consulta y reproducción del almacén.</p></div>
+  <section class="box panel prose">
+    <h2>Manual de usuario</h2>
+    <p>
+      En el <a href={base}>panel</a> elige un país y el intervalo. Activa una tarjeta para cambiar la serie.
+      La variación porcentual divide la diferencia entre el valor absoluto del año anterior. Las tasas se comparan
+      por diferencia en puntos porcentuales. Sin ambos años consecutivos no hay comparación. Los cuantiles
+      usan interpolación lineal entre posiciones ordenadas y excluyen ausencias.
+    </p>
+    <p>
+      La comparación usa un solo año y permite cambiar el país con sus barras. Elige Todos para
+      incorporar las ocho economías. Exportar guarda la serie seleccionada para los países del grupo y el
+      intervalo elegido, con unidades originales.
+    </p>
+    <p>
+      En el <a href={base + 'explorador/'}>explorador</a> selecciona países, fechas, categoría y unidad. La
+      matriz admite una serie a la vez. La cobertura agrupa las celdas filtradas por década. Abre una década
+      para ver años o un indicador para ver los metadatos. La descarga contiene todas las filas filtradas y
+      respeta el orden elegido.
+    </p>
+  </section>
+  <section id="sql" class="box panel prose">
+    <h2>Consultas SQL</h2>
+    <p>
+      En el <a href={base + 'sql/'}>laboratorio</a> pulsa Ejecutar o Ctrl + Enter. Prueba este resumen de cobertura.
+      Puedes usar JOIN, GROUP BY, HAVING, ORDER BY y ventanas como lag o rank. Se admiten funciones estadísticas
+      habituales. Evita comentarios, comandos adicionales y llamadas externas.
+    </p>
+    <pre>SELECT indicador, count(valor) AS disponibles
+FROM fact_observaciones
+GROUP BY indicador
+ORDER BY disponibles DESC</pre>
+    <p>
+      Cancelar detiene el Worker. La próxima consulta volverá a inicializarlo. Si el navegador carece de
+      WebAssembly, utiliza el explorador o descarga las tablas en el <a href={base + 'catalogo/'}
+        >catálogo</a
+      >.
+    </p>
+  </section>
+  <section class="box panel prose">
+    <h2>Instalación y despliegue</h2>
+    <p>
+      En la raíz del proyecto usa Python 3.13, uv y Node 24. El primer comando instala las dependencias
+      bloqueadas. El segundo reconstruye el corte incluido.
+    </p>
+    <pre>uv sync --locked
+uv run --locked python -m pipelines
+npm --prefix web ci
+npm --prefix web run dev</pre>
+    <p>
+      Para una nueva extracción ejecuta <code>uv run --locked python -m pipelines --refresh</code>.
+      Reinicia Astro tras cambiar la edición. El <a href={base + 'arquitectura/'}
+        >manual de arquitectura</a
+      > y el diccionario describen las salidas.
+    </p>
+    <p>
+      Para Pages, configura GitHub Actions como origen del sitio y ejecuta el flujo de despliegue desde
+      la rama predeterminada. El flujo genera la ruta base del repositorio y verifica el artefacto
+      estático. Consulta README.md antes de publicar.
+    </p>
+  </section>
+  <section class="box panel prose">
+    <h2>Alcance y limitaciones</h2>
+    <p>
+      Selección anual de ocho países. S/D significa ausencia de valor. Hay revisiones históricas,
+      estimaciones y diferencias entre encuestas. El PIB nominal en dólares incluye efectos cambiarios y
+      de precios. Una matrícula bruta puede superar el 100 %. El último año cambia según el indicador y
+      el país. Revisa las <a href={base + 'fuentes/'}>fichas oficiales</a> antes de comparar.
+    </p>
+  </section>
+</Layout>

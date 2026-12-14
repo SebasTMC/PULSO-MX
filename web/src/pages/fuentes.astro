@@ -1,0 +1,70 @@
+---
+import Layout from '../components/Layout.astro'
+import { catalog } from '../services/server'
+import { longDate } from '../services/data'
+const { series, source } = catalog
+---
+
+<Layout path="fuentes">
+  <div>
+    <h1>Fuentes y referencias</h1><p>
+      Un proveedor de distribución con múltiples productores estadísticos.
+    </p>
+  </div>
+  <article class="box panel prose">
+    <h2>{source.institution} · {source.name}</h2>
+    <p>
+      Frecuencia anual. Actualización del conjunto según el calendario de <a href={source.notes}
+        >revisiones de WDI</a
+      >. {source.updates}. La fecha de revisión es la de la base, no se informa una fecha de publicación
+      por observación.
+    </p>
+    <p>
+      Adaptación de datos bajo <a href={source.licenceURL}>{source.license}</a>. Consulta las <a
+        href={source.terms}>condiciones de uso</a
+      >. Pulso MX selecciona países y años, traduce etiquetas, homologa tipos y calcula cambios y
+      cuantiles. Los productores originales pueden incluir estimaciones. No se atribuye al Banco Mundial
+      la autoría de estos cálculos.
+    </p>
+    <p>{Object.values(source.countries).join(', ')} · {source.start}–{source.end}</p>
+  </article>
+  {
+    Object.entries(series).map(([key, m]) => (
+      <article class="box panel prose" id={key}>
+        <div class="between">
+          <>
+            <h2>{m.official}</h2>
+            <code>{key}</code>
+          </>
+        </div>
+        <p>
+          {m.name} · {m.unit} · {m.start}–{m.end} · Consulta del {longDate(m.extracted)} · Revisión WDI{' '}
+          {m.revision}
+        </p>
+        <>
+          <p lang="en">{m.authors}</p>
+          <p>{m.warning}</p>
+        </>
+        <details class="entry">
+          <>
+            <summary>Definición oficial y trazabilidad</summary>
+            <p lang="en">{m.method}</p>
+            <p>
+              Observaciones · {m.extracted} · SHA-256 <code>{m.sha256}</code>
+            </p>
+            <p>
+              Metadatos · {m.metadata.extracted} · SHA-256 <code>{m.metadata.sha256}</code>
+            </p>
+          </>
+        </details>
+        <div class="row links">
+          <>
+            <a href={m.origin}>Ficha oficial</a>
+            <a href={m.url}>Datos de la API</a>
+            <a href={m.metadata.url}>Metodología en la API</a>
+          </>
+        </div>
+      </article>
+    ))
+  }
+</Layout>

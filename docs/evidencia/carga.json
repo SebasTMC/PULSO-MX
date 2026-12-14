@@ -1,0 +1,183 @@
+{
+  "runs": [
+    {
+      "at": "2026-12-14T20:51:46+00:00",
+      "event": "success",
+      "task": "9bcfbee4394a4483bd544d7bcef79874",
+      "seconds": 57.039,
+      "changed": true,
+      "received": 2080,
+      "duplicates": 0,
+      "rejected": 0,
+      "records": 2080,
+      "present": 1899,
+      "missing": 181,
+      "repeated": 0,
+      "orphans": 0,
+      "countries": 8,
+      "indicators": 10,
+      "sources": 1,
+      "first_year": 2000,
+      "last_year": 2025
+    },
+    {
+      "at": "2026-12-14T21:05:39+00:00",
+      "event": "success",
+      "task": "3c5d6e05121743b69d7d2930b029fb73",
+      "seconds": 0.706,
+      "changed": false,
+      "received": 2080,
+      "duplicates": 0,
+      "rejected": 0,
+      "records": 2080,
+      "present": 1899,
+      "missing": 181,
+      "repeated": 0,
+      "orphans": 0,
+      "countries": 8,
+      "indicators": 10,
+      "sources": 1,
+      "first_year": 2000,
+      "last_year": 2025
+    }
+  ],
+  "checks": [
+    "Origen y SHA-256",
+    "Esquema de respuesta y revisión común",
+    "Tipos y dominios",
+    "Cobertura de celdas",
+    "Unicidad e integridad referencial",
+    "Lectura de cada Parquet",
+    "Conciliación integral de JSON, WDI y Parquet"
+  ],
+  "signature": "f13cbaf4b4e0642c6b0969b80cc7cab2624f25fba9e631d49cc606ff0fc953f9",
+  "samples": [
+    {
+      "key": "NY.GDP.MKTP.CD",
+      "iso": "MEX",
+      "year": 2025,
+      "original": 1832641364775.52,
+      "parquet": 1832641364775.52
+    },
+    {
+      "key": "NY.GDP.PCAP.CD",
+      "iso": "MEX",
+      "year": 2025,
+      "original": 13889.2339628708,
+      "parquet": 13889.2339628708
+    },
+    {
+      "key": "FP.CPI.TOTL.ZG",
+      "iso": "MEX",
+      "year": 2025,
+      "original": 3.80957950037393,
+      "parquet": 3.80957950037393
+    },
+    {
+      "key": "SP.POP.TOTL",
+      "iso": "MEX",
+      "year": 2025,
+      "original": 131946900,
+      "parquet": 131946900.0
+    },
+    {
+      "key": "SP.DYN.LE00.IN",
+      "iso": "MEX",
+      "year": 2024,
+      "original": 75.264,
+      "parquet": 75.264
+    },
+    {
+      "key": "SE.SEC.ENRR",
+      "iso": "MEX",
+      "year": 2024,
+      "original": 103.093322753906,
+      "parquet": 103.093322753906
+    },
+    {
+      "key": "SE.TER.ENRR",
+      "iso": "MEX",
+      "year": 2024,
+      "original": 48.203441619873,
+      "parquet": 48.203441619873
+    },
+    {
+      "key": "IT.NET.USER.ZS",
+      "iso": "MEX",
+      "year": 2024,
+      "original": 83.12233799,
+      "parquet": 83.12233799
+    },
+    {
+      "key": "EG.ELC.ACCS.ZS",
+      "iso": "MEX",
+      "year": 2024,
+      "original": 99.8,
+      "parquet": 99.8
+    },
+    {
+      "key": "SI.POV.GINI",
+      "iso": "MEX",
+      "year": 2024,
+      "original": 42.6,
+      "parquet": 42.6
+    }
+  ],
+  "tables": {
+    "dim_tiempo": {
+      "rows": 26,
+      "bytes": 479,
+      "sha256": "eb118ea525678017ac32f404a926572a5097cdaca55a4172667883171d99f149"
+    },
+    "dim_geografia": {
+      "rows": 8,
+      "bytes": 463,
+      "sha256": "5a7dd1f7762aec80db5ef5723b69f6d7edc54268a68f2826bd5b52faa6bf5388"
+    },
+    "dim_indicador": {
+      "rows": 10,
+      "bytes": 1806,
+      "sha256": "ffc23942aa3ac6dc7dc6795745d2769feee9f8b4a283995cef899364ba71d2aa"
+    },
+    "dim_fuente": {
+      "rows": 1,
+      "bytes": 772,
+      "sha256": "4055b3d5833318ed381c759492e66a369a29f91645858dff8f770530e1716557"
+    },
+    "dim_unidad": {
+      "rows": 8,
+      "bytes": 365,
+      "sha256": "2fe4b58a524da658ab827aa54a103709d303b503b9034da2fe8ba6075c6fec36"
+    },
+    "dim_metodologia": {
+      "rows": 10,
+      "bytes": 5862,
+      "sha256": "6577fac6576f273a5195c2034c442f551f83d1cf6b0d63712d3bdb8f61739e94"
+    },
+    "dim_frecuencia": {
+      "rows": 1,
+      "bytes": 339,
+      "sha256": "c533364f72ee1546060ea51238dee51c01ad7a8fba4220c8d1e99c9dbc752bce"
+    },
+    "fact_observaciones": {
+      "rows": 2080,
+      "bytes": 17656,
+      "sha256": "bb5c642d77c9f8d9037932535cbeccf8d23bb50d691c42ccf0f61599174a9d05"
+    },
+    "mart_series": {
+      "rows": 2080,
+      "bytes": 22935,
+      "sha256": "d97c7dde977cd2f7afb9efd0e0b7f7d4e7b29ae033a498bc60368077cf93060f"
+    },
+    "mart_ultimo": {
+      "rows": 80,
+      "bytes": 2361,
+      "sha256": "70c46b332fd21f181a5b6a5ed766e362acf5912db058c0c05b23e5bf6748dc68"
+    },
+    "mart_cobertura": {
+      "rows": 240,
+      "bytes": 1521,
+      "sha256": "71a7ce0bc9046e66e0ab7f366b16b9252ee5a0f5f1b537003ee89d5b18f12c8d"
+    }
+  }
+}

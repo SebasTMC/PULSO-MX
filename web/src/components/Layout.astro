@@ -1,0 +1,232 @@
+---
+import {
+  LayoutDashboard,
+  ChartNoAxesCombined,
+  Users,
+  GraduationCap,
+  Landmark,
+  Table2,
+  SquareTerminal,
+  BookOpen,
+  Database,
+  ShieldCheck,
+  Network,
+  Library,
+  PanelLeft,
+  ChevronRight,
+  Moon,
+  Sun,
+  CircleHelp,
+  X,
+  Search,
+  CheckCheck,
+} from 'lucide'
+import Icon from './Icon.astro'
+import { catalog, build } from '../services/server'
+import { base, longDate } from '../services/data'
+import '@fontsource-variable/inter/index.css'
+import '../styles/app.css'
+interface Props {
+  path: string
+}
+const { path } = Astro.props
+const groups = [
+  {
+    group: 'Análisis',
+    pages: [
+      ['', 'Panel general', LayoutDashboard],
+      ['explorador', 'Explorador de datos', Table2],
+      ['sql', 'Laboratorio SQL', SquareTerminal],
+    ],
+  },
+  {
+    group: 'Indicadores',
+    pages: [
+      ['economia', 'Economía', ChartNoAxesCombined],
+      ['demografia', 'Demografía', Users],
+      ['educacion', 'Educación', GraduationCap],
+      ['sociedad', 'Sociedad', Landmark],
+    ],
+  },
+  {
+    group: 'Recursos',
+    pages: [
+      ['catalogo', 'Catálogo de datos', Database],
+      ['calidad', 'Calidad de datos', ShieldCheck],
+      ['arquitectura', 'Arquitectura', Network],
+      ['fuentes', 'Fuentes', Library],
+      ['docs', 'Documentación', BookOpen],
+    ],
+  },
+] as const
+const items = groups.flatMap((g) =>
+  g.pages.map(([url, label, icon]) => ({ url, label, icon, group: g.group })),
+)
+const current = items.find((i) => i.url === path)!
+const link = (url: string) => base + (url ? url + '/' : '')
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explora indicadores económicos, demográficos, educativos y sociales de México y otros siete países."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <link rel="icon" href={base + 'mark.svg'} />
+    <title>{current.label} · Pulso MX</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <button id="shade" tabindex="-1" aria-label="Cerrar navegación"></button>
+    <aside id="nav">
+      <a class="brand" href={base}
+        ><img src={base + 'mark.svg'} width="38" height="38" alt="" /><span>Pulso <b>MX</b></span></a
+      >
+      <button id="closeNav" class="icon" aria-label="Cerrar menú"><Icon icon={X} /></button>
+      <nav aria-label="Principal">
+        {
+          groups.map((g) => (
+            <div class="group">
+              <div class="eyebrow">{g.group}</div>
+              {g.pages.map(([url, label, icon]) => (
+                <a class="navlink" href={link(url)} aria-current={path === url ? 'page' : undefined}>
+                  <Icon icon={icon} />
+                  {label}
+                </a>
+              ))}
+            </div>
+          ))
+        }
+      </nav>
+      <a class="health" href={link('calidad')}
+        ><span class="row"><i></i>Datos validados <Icon icon={CheckCheck} size={15} /></span><small
+          >Actualización · {longDate(build.completed)}</small
+        ></a
+      >
+    </aside>
+    <div class="shell">
+      <header>
+        <div class="row crumb">
+          <button class="icon" id="menu" aria-controls="nav" aria-label="Alternar menú"
+            ><Icon icon={PanelLeft} /></button
+          ><span class="divider"></span><span class="middle">Data Warehouse</span><span class="middle"
+            ><Icon icon={ChevronRight} size={15} /></span
+          ><strong>{current.label}</strong>
+        </div>
+        <div class="row actions">
+          <button id="searchOpen" aria-label="Buscar en Pulso MX"
+            ><Icon icon={Search} size={17} /><span>Buscar</span><kbd>Ctrl K</kbd></button
+          >
+          <button class="icon" id="theme" aria-label="Cambiar tema" title="Cambiar tema"
+            ><Icon icon={Moon} /><Icon icon={Sun} /></button
+          >
+          <a class="icon" href={link('docs')} title="Ayuda" aria-label="Ayuda"
+            ><Icon icon={CircleHelp} /></a
+          >
+        </div>
+      </header>
+      <main id="main">
+        <noscript
+          >Activa JavaScript para utilizar las vistas interactivas. Las fichas y los archivos siguen
+          disponibles en el catálogo.</noscript
+        ><div hidden class="error" role="alert" id="message"></div><slot />
+      </main>
+      <footer>
+        Datos de <a href={link('fuentes')}>Banco Mundial · World Development Indicators</a>
+        <span>CC BY 4.0</span> · <a href={base + 'credits.txt'}>Créditos</a>
+      </footer>
+    </div>
+    <dialog id="finder">
+      <form method="dialog" class="between">
+        <h2>Buscar en Pulso MX</h2><button aria-label="Cerrar" class="icon"><Icon icon={X} /></button>
+      </form>
+      <input
+        type="search"
+        id="query"
+        placeholder="Buscar una sección o un indicador"
+        aria-label="Buscar"
+        autofocus
+      />
+      <div class="results">
+        {
+          items.map((p) => (
+            <a href={link(p.url)}>
+              {p.label}
+              <small>{p.group}</small>
+            </a>
+          ))
+        }{
+          Object.entries(catalog.series).map(([id, m]) => (
+            <a href={link('explorador') + '?id=' + id}>
+              {m.name}
+              <small>{id}</small>
+            </a>
+          ))
+        }<p id="nothing" hidden>Sin coincidencias.</p>
+      </div>
+    </dialog>
+    <script>
+      import { $ } from '../services/data'
+      const body = document.body
+      const small = matchMedia('(max-width: 960px)')
+      function menu(open: boolean) {
+        body.classList.toggle('show', open && small.matches)
+        body.classList.toggle('hide', !open && !small.matches)
+        $('menu').setAttribute('aria-expanded', String(open))
+        $('nav').inert = !open
+        if (small.matches && open) $('closeNav').focus()
+      }
+      menu(!small.matches)
+      small.onchange = () => menu(!small.matches)
+      $('menu').onclick = () => menu($('nav').inert)
+      $('shade').onclick = $('closeNav').onclick = () => {
+        menu(false)
+        $('menu').focus()
+      }
+      function theme(dark: boolean) {
+        document.documentElement.classList.toggle('dark', dark)
+        $('theme').setAttribute('aria-pressed', String(dark))
+        dispatchEvent(new Event('palette'))
+      }
+      try {
+        theme(localStorage.getItem('theme') === 'dark')
+      } catch {}
+      $('theme').onclick = () => {
+        const dark = !document.documentElement.classList.contains('dark')
+        theme(dark)
+        try {
+          localStorage.setItem('theme', dark ? 'dark' : 'light')
+        } catch {}
+      }
+      const showSearch = () => $<HTMLDialogElement>('finder').showModal()
+      $('searchOpen').onclick = showSearch
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault()
+          showSearch()
+        }
+        if (e.key === 'Escape' && small.matches && body.classList.contains('show')) $('closeNav').click()
+      })
+      const input = $<HTMLInputElement>('query')
+      const normalize = (s: string) =>
+        s
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+      input.oninput = () => {
+        let count = 0
+        document.querySelectorAll<HTMLAnchorElement>('.results a').forEach((a) => {
+          a.hidden = !normalize(a.textContent || '').includes(normalize(input.value))
+          if (!a.hidden) count++
+        })
+        $('nothing').hidden = !!count
+      }
+    </script>
+  </body>
+</html>

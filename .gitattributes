@@ -1,0 +1,4 @@
+* text=auto eol=lf
+snapshots/**/*.json -text
+*.png binary
+*.parquet binary

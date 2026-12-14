@@ -1,0 +1,36 @@
+name: Actualizar datos
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "27 8 5 * *"
+permissions:
+  contents: read
+concurrency:
+  group: actualizacion-wdi
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE_PATH: /data-warehouse/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/validate
+        with:
+          refresh: "true"
+      - name: Registrar la edición validada
+        run: |
+          tail -1 data/runs.jsonl >> "$GITHUB_STEP_SUMMARY"
+          python -c "import json, shutil, pathlib; task=json.load(open('data/current.json'))['task']; shutil.copytree(pathlib.Path('data/releases',task,'public'),'package')"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wdi-${{ github.run_id }}
+          path: |
+            package/
+            data/bronze/
+            data/runs.jsonl
+          if-no-files-found: error
+          retention-days: 30

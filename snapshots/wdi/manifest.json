@@ -1,0 +1,102 @@
+{
+  "NY.GDP.MKTP.CD.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/NY.GDP.MKTP.CD?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "a7d45711e5c5487a7429f7e457ca621f8754ee1e724b5a08b14f0f24ac746775",
+    "extracted": "2026-12-14T20:50:49+00:00"
+  },
+  "NY.GDP.MKTP.CD.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.CD?source=2&format=json",
+    "sha256": "51cec1e144a5bad8d92238630c0a305e20116e86d34ad95c7c315ed166255b28",
+    "extracted": "2026-12-14T20:50:50+00:00"
+  },
+  "NY.GDP.PCAP.CD.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/NY.GDP.PCAP.CD?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "1a874777f6e83f629fef29a2d6e8d2a1e21a800170008b72790b00d00137fabf",
+    "extracted": "2026-12-14T20:51:03+00:00"
+  },
+  "NY.GDP.PCAP.CD.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.CD?source=2&format=json",
+    "sha256": "96520c3a22b1f9da1c7456349a6e70b1643db88d427671faced17cb8b9eaf907",
+    "extracted": "2026-12-14T20:51:03+00:00"
+  },
+  "FP.CPI.TOTL.ZG.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/FP.CPI.TOTL.ZG?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "22f7145df2b53235dcbbe82b9827101ac73b8978ea30c5cc788ea5f93c5fb5e9",
+    "extracted": "2026-12-14T20:51:06+00:00"
+  },
+  "FP.CPI.TOTL.ZG.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/FP.CPI.TOTL.ZG?source=2&format=json",
+    "sha256": "df9371a3b6c01e55a3f28991e62e1b1ebbe0cd2a7da94456be9938c7a2962233",
+    "extracted": "2026-12-14T20:51:06+00:00"
+  },
+  "SP.POP.TOTL.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/SP.POP.TOTL?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "983d9af87719f017db57730aec13ae6541b1a7d4d37fc4098d214c0c04c45a5d",
+    "extracted": "2026-12-14T20:51:23+00:00"
+  },
+  "SP.POP.TOTL.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/SP.POP.TOTL?source=2&format=json",
+    "sha256": "2f8491efc00bf2c0995112ff8e87aba69e5e9d22d0880b22f7e3a4ec757ba05c",
+    "extracted": "2026-12-14T20:51:23+00:00"
+  },
+  "SP.DYN.LE00.IN.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/SP.DYN.LE00.IN?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "7926735d6b6a0af1cc7658a6aeffddf3e806b6dae8fa1f127c5612133814d20b",
+    "extracted": "2026-12-14T20:51:26+00:00"
+  },
+  "SP.DYN.LE00.IN.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/SP.DYN.LE00.IN?source=2&format=json",
+    "sha256": "a39cb6fddfbbb953053690366243dffe77a266c4deae79c46ce5a06da9f5fc31",
+    "extracted": "2026-12-14T20:51:26+00:00"
+  },
+  "SE.SEC.ENRR.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/SE.SEC.ENRR?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "293d0226a51d8ea1dd6034ab909ccf1e44e3bf77c2af9f2c2f7a1610a5c1be28",
+    "extracted": "2026-12-14T20:51:29+00:00"
+  },
+  "SE.SEC.ENRR.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/SE.SEC.ENRR?source=2&format=json",
+    "sha256": "eec553a1bd5742b286200a0a8b461f396409e1bb323ef4dcfae40e0ba012565e",
+    "extracted": "2026-12-14T20:51:29+00:00"
+  },
+  "SE.TER.ENRR.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/SE.TER.ENRR?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "760e2031b1b0e30271639aaa75f78fc2e1e674ba7f81e9f8d8c45d1f8e978d6c",
+    "extracted": "2026-12-14T20:51:36+00:00"
+  },
+  "SE.TER.ENRR.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/SE.TER.ENRR?source=2&format=json",
+    "sha256": "39dc6d7475cb76cbf8862c283aad1b51ba7f58fca4055e1ed14fbccae7341386",
+    "extracted": "2026-12-14T20:51:36+00:00"
+  },
+  "IT.NET.USER.ZS.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/IT.NET.USER.ZS?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "2ec9b83e5ad606e459903b08a2dd0c70c37d6570e5c4a5c523359cc55a4b2107",
+    "extracted": "2026-12-14T20:51:41+00:00"
+  },
+  "IT.NET.USER.ZS.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/IT.NET.USER.ZS?source=2&format=json",
+    "sha256": "6e6fc76f94bda17bd30c3303f1e8965698c93d344c26a556ea6ee18a86c3cc32",
+    "extracted": "2026-12-14T20:51:41+00:00"
+  },
+  "EG.ELC.ACCS.ZS.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/EG.ELC.ACCS.ZS?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "47658746baf3a4c4832e15e5e594938258605ae3c8c7d34cb3f0dfc4c2197d5f",
+    "extracted": "2026-12-14T20:51:43+00:00"
+  },
+  "EG.ELC.ACCS.ZS.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/EG.ELC.ACCS.ZS?source=2&format=json",
+    "sha256": "b97baf3b8af89e755fb51e00bf690940fddff51d8af3dbf32849662ece66559b",
+    "extracted": "2026-12-14T20:51:43+00:00"
+  },
+  "SI.POV.GINI.json": {
+    "url": "https://api.worldbank.org/v2/country/MEX;BRA;ARG;COL;CHL;USA;CAN;ESP/indicator/SI.POV.GINI?source=2&format=json&date=2000:2025&per_page=500",
+    "sha256": "da647177698c6f54672e589872f72d5cd363732ebacfbc37c05be3a9a767ca54",
+    "extracted": "2026-12-14T20:51:44+00:00"
+  },
+  "SI.POV.GINI.meta.json": {
+    "url": "https://api.worldbank.org/v2/indicator/SI.POV.GINI?source=2&format=json",
+    "sha256": "e377bf82b38024748153880ff90c0106a0ef0fd8cb04761146cc60a2609cab3d",
+    "extracted": "2026-12-14T20:51:45+00:00"
+  }
+}

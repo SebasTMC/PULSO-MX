@@ -1,0 +1,159 @@
+{
+  "browser": [
+    {
+      "name": "Fallo de un archivo de datos visible al usuario",
+      "status": "passed",
+      "ms": 695
+    },
+    {
+      "name": "Panel, cálculos, filtros, gráfica y exportación",
+      "status": "passed",
+      "ms": 1634
+    },
+    {
+      "name": "Navegación, módulos, búsqueda y tema persistente",
+      "status": "passed",
+      "ms": 3390
+    },
+    {
+      "name": "Explorador, ausencias, paginación, metadatos y descargas",
+      "status": "passed",
+      "ms": 1178
+    },
+    {
+      "name": "Pivot, roll-up y detalle anual",
+      "status": "passed",
+      "ms": 564
+    },
+    {
+      "name": "DuckDB local, ejemplos, tiempos, error, límite y cancelación",
+      "status": "passed",
+      "ms": 5500
+    },
+    {
+      "name": "Alternativa sin WebAssembly",
+      "status": "passed",
+      "ms": 653
+    },
+    {
+      "name": "Diseño móvil y menú por teclado",
+      "status": "passed",
+      "ms": 2364
+    }
+  ],
+  "data": [
+    {
+      "name": "test_snapshot_urls_and_hashes",
+      "status": "passed",
+      "s": 0.017
+    },
+    {
+      "name": "test_incompatible_row[date-2000-01-01]",
+      "status": "passed",
+      "s": 0.001
+    },
+    {
+      "name": "test_incompatible_row[value-True]",
+      "status": "passed",
+      "s": 0.002
+    },
+    {
+      "name": "test_incompatible_row[value-nan]",
+      "status": "passed",
+      "s": 0.002
+    },
+    {
+      "name": "test_incompatible_row[value--100]",
+      "status": "passed",
+      "s": 0.002
+    },
+    {
+      "name": "test_incompatible_row[countryiso3code-ZZZ]",
+      "status": "passed",
+      "s": 0.002
+    },
+    {
+      "name": "test_incompatible_row[extra-X]",
+      "status": "passed",
+      "s": 0.002
+    },
+    {
+      "name": "test_incompatible_row[unit-USD]",
+      "status": "passed",
+      "s": 0.002
+    },
+    {
+      "name": "test_incompatible_row[decimal-1]",
+      "status": "passed",
+      "s": 0.002
+    },
+    {
+      "name": "test_null_is_not_zero",
+      "status": "passed",
+      "s": 0.002
+    },
+    {
+      "name": "test_retries_and_timeout",
+      "status": "passed",
+      "s": 0.01
+    },
+    {
+      "name": "test_reject_html_and_redirect",
+      "status": "passed",
+      "s": 0.001
+    },
+    {
+      "name": "test_dimensions_types_and_grain",
+      "status": "passed",
+      "s": 1.089
+    },
+    {
+      "name": "test_foreign_key_enforced",
+      "status": "passed",
+      "s": 0.121
+    },
+    {
+      "name": "test_reconcile_all_exports",
+      "status": "passed",
+      "s": 0.093
+    },
+    {
+      "name": "test_idempotence_and_rejected_release",
+      "status": "passed",
+      "s": 1.467
+    },
+    {
+      "name": "test_batch_control[duplicate]",
+      "status": "passed",
+      "s": 0.766
+    },
+    {
+      "name": "test_batch_control[conflict]",
+      "status": "passed",
+      "s": 0.132
+    },
+    {
+      "name": "test_batch_control[missing]",
+      "status": "passed",
+      "s": 0.144
+    },
+    {
+      "name": "test_batch_control[revision]",
+      "status": "passed",
+      "s": 0.196
+    },
+    {
+      "name": "test_changed_method_requires_review",
+      "status": "passed",
+      "s": 0.131
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-14T21:10:50.209Z",
+    "duration": 17741.854,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

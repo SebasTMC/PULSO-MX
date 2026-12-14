@@ -1,0 +1,23 @@
+{
+  "id": "WDI",
+  "institution": "Banco Mundial",
+  "name": "World Development Indicators",
+  "license": "CC BY 4.0",
+  "terms": "https://datacatalog.worldbank.org/public-licenses",
+  "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+  "updates": "Trimestral con revisiones adicionales",
+  "notes": "https://datatopics.worldbank.org/world-development-indicators/release-note-toc.html",
+  "start": 2000,
+  "end": 2025,
+  "iso2": {"MEX":"MX","BRA":"BR","ARG":"AR","COL":"CO","CHL":"CL","USA":"US","CAN":"CA","ESP":"ES"},
+  "countries": {
+    "MEX": "México",
+    "BRA": "Brasil",
+    "ARG": "Argentina",
+    "COL": "Colombia",
+    "CHL": "Chile",
+    "USA": "Estados Unidos",
+    "CAN": "Canadá",
+    "ESP": "España"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "NY.GDP.MKTP.CD": {
+    "name": "PIB nominal",
+    "domain": "Economía",
+    "unit": "USD corrientes",
+    "description": "El valor de la producción final a precios corrientes.",
+    "warning": "Incluye precios y tipo de cambio. Para medir crecimiento real se requieren precios constantes.",
+    "official": "GDP (current US$)",
+    "min": 0
+  },
+  "NY.GDP.PCAP.CD": {
+    "name": "PIB per cápita",
+    "domain": "Economía",
+    "unit": "USD corrientes por persona",
+    "description": "PIB nominal dividido entre población de mitad de año.",
+    "warning": "El promedio oculta la distribución y las diferencias de poder adquisitivo.",
+    "official": "GDP per capita (current US$)",
+    "min": 0
+  },
+  "FP.CPI.TOTL.ZG": {
+    "name": "Inflación",
+    "domain": "Economía",
+    "unit": "% anual",
+    "description": "Variación anual del índice de precios al consumidor.",
+    "warning": "Las canastas de consumo y ponderaciones varían por país.",
+    "official": "Inflation, consumer prices (annual %)"
+  },
+  "SP.POP.TOTL": {
+    "name": "Población total",
+    "domain": "Demografía",
+    "unit": "Personas",
+    "description": "Estimación de residentes a mitad de año.",
+    "warning": "Las estimaciones intercensales pueden revisarse.",
+    "official": "Population, total",
+    "min": 0
+  },
+  "SP.DYN.LE00.IN": {
+    "name": "Esperanza de vida",
+    "domain": "Demografía",
+    "unit": "Años",
+    "description": "Años esperados al nacer con las tasas de mortalidad del periodo.",
+    "warning": "Es una medida de periodo, no un pronóstico individual.",
+    "official": "Life expectancy at birth, total (years)",
+    "min": 0,
+    "max": 130
+  },
+  "SE.SEC.ENRR": {
+    "name": "Matrícula secundaria",
+    "domain": "Educación",
+    "unit": "% bruto",
+    "description": "Matrícula de cualquier edad respecto a la población en edad oficial de cursar educación secundaria.",
+    "warning": "La tasa bruta puede superar el 100 %. Los ciclos escolares difieren.",
+    "official": "School enrollment, secondary (% gross)",
+    "min": 0
+  },
+  "SE.TER.ENRR": {
+    "name": "Matrícula terciaria",
+    "domain": "Educación",
+    "unit": "% bruto",
+    "description": "Inscripción en educación terciaria en relación con la población del grupo de edad de referencia.",
+    "warning": "Puede superar el 100 %. La edad de entrada y las trayectorias difieren.",
+    "official": "School enrollment, tertiary (% gross)",
+    "min": 0
+  },
+  "IT.NET.USER.ZS": {
+    "name": "Uso de Internet",
+    "domain": "Sociedad",
+    "unit": "% de la población",
+    "description": "Personas que usaron Internet en los últimos tres meses.",
+    "warning": "Encuestas y estimaciones varían entre países y años.",
+    "official": "Individuals using the Internet (% of population)",
+    "min": 0,
+    "max": 100
+  },
+  "EG.ELC.ACCS.ZS": {
+    "name": "Acceso a electricidad",
+    "domain": "Sociedad",
+    "unit": "% de la población",
+    "description": "Proporción de personas con acceso a energía eléctrica.",
+    "warning": "Puede incluir estimaciones modeladas. No mide continuidad del servicio.",
+    "official": "Access to electricity (% of population)",
+    "min": 0,
+    "max": 100
+  },
+  "SI.POV.GINI": {
+    "name": "Índice de Gini",
+    "domain": "Sociedad",
+    "unit": "Puntos de 0 a 100",
+    "description": "Desigualdad de la distribución de ingresos o consumo.",
+    "warning": "Las encuestas pueden diferir en definición del bienestar, cobertura y año.",
+    "official": "Gini index",
+    "min": 0,
+    "max": 100
+  }
+}

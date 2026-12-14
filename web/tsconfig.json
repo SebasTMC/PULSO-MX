@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "playwright.config.ts"],
+  "exclude": ["dist"],
+  "compilerOptions": { "noUncheckedIndexedAccess": false, "types": ["node", "astro/client"] }
+}
